@@ -205,9 +205,12 @@ section[id]{scroll-margin-top:var(--bar)}
 .mk img{display:block;width:auto;height:calc(var(--mh,1.6)*1em)}
 /* words set before a logo (Athens with Google): cap height and baseline matched to the logo's */
 .mk .pre{font:400 calc(var(--mh,1.6)*1.07em)/1 var(--f-display);margin:0 .3em calc(var(--mh,1.6)*.09em) 0;white-space:nowrap}
-/* an award, as a small sticker on the picture */
-.stk{position:absolute;top:1.3em;right:1.3em;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.5em;padding:.75em .9em .7em;font-size:12px;font-size:clamp(9px,2.6cqmin,15px);background:var(--paper);color:var(--ink);border-radius:.32em;transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.22),0 .45em 1.3em rgba(0,0,0,.3);pointer-events:none}
-.stk img{display:block;width:auto;height:2.1em}
+/* awards, as small stickers on the picture, side by side in the top right corner; the corner one leans left, the next one right */
+.stks{position:absolute;top:1.3em;right:1.3em;z-index:1;display:flex;align-items:flex-start;gap:.8em;font-size:12px;font-size:clamp(9px,2.6cqmin,15px);pointer-events:none}
+.stk{display:flex;flex-direction:column;align-items:center;gap:.5em;padding:.75em .9em .7em;background:var(--paper);color:var(--ink);border-radius:.32em;transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.22),0 .45em 1.3em rgba(0,0,0,.3)}
+.stk:nth-last-child(even){transform:rotate(3deg)}
+/* --lh scales a logo that reads larger than Ciclope's at the same height; its margin keeps every sticker the same height */
+.stk img{display:block;width:auto;height:calc(var(--lh,1)*2.1em);margin:calc((1 - var(--lh,1))*1.05em) 0}
 .stk span{display:block;font:600 .74em/1 var(--f-display);letter-spacing:.24em;margin-right:-.24em;text-transform:uppercase}
 .ht:focus-visible{outline:none}
 .ht:focus-visible::before{content:"";position:absolute;inset:6px;z-index:2;border:2px solid #fff;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #000;pointer-events:none}
@@ -636,9 +639,15 @@ HOME.forEach(function(h,n){
     if(h.pre)mk.appendChild(el('span','pre',h.pre));
     var lg=el('img');lg.src=h.mark;lg.alt='';lg.decoding='async';mk.appendChild(lg);b.appendChild(mk);
   }
-  if(h.award){
-    var st=el('span','stk'),al=el('img');al.src=h.award.logo;al.alt=h.award.name;al.decoding='async';
-    st.appendChild(al);st.appendChild(el('span',null,h.award.text));b.appendChild(st);
+  var aw=h.awards||(h.award?[h.award]:[]);
+  if(aw.length){
+    var sts=el('span','stks');
+    aw.forEach(function(a){
+      var st=el('span','stk'),al=el('img');al.src=a.logo;al.alt=a.name;al.decoding='async';
+      if(a.lh)st.style.setProperty('--lh',a.lh);
+      st.appendChild(al);st.appendChild(el('span',null,a.text));sts.appendChild(st);
+    });
+    b.appendChild(sts);
   }
   li.appendChild(b);home.appendChild(li);
 });

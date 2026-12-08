@@ -21,9 +21,14 @@ window.OT_REEL={"src": "assets/reel/reel_web.mp4", "poster": "assets/reel/hero_p
 /* The opening grid: the six jobs it shows, in order, by id (each one is in OT_WORK below).
    pos is the part of the still that stays in view when a tile crops it.
    mark is the client's logo, white in the bottom left corner; mh its height (1 = 4.2% of the tile's shorter side, kept between 14 and 26 px);
-   pre words set before it. award is a sticker in the top right corner: its logo, its name for screen readers, its words. */
+   pre words set before it. awards are stickers in the top right corner, the last one in the corner and the others to its left:
+   each one's logo, its name for screen readers, its words, and lh, its logo's height (1 = Ciclope's; Eurobest's letters need less).
+   UNICEF's film ran as SCARS: Bronze in Film Craft (Cinematography) at Eurobest 2026, on the official list on lovethework.com. */
 window.OT_HOME=[
- {"id": "1170671354", "award": {"logo": "assets/logos/ciclope.svg", "name": "Ciclope", "text": "Shortlisted"}},
+ {"id": "1170671354", "awards": [
+  {"logo": "assets/logos/eurobest.svg", "name": "Eurobest", "text": "Bronze", "lh": 0.72},
+  {"logo": "assets/logos/ciclope.svg", "name": "Ciclope", "text": "Shortlisted"}
+ ]},
  {"id": "845010377", "mark": "assets/logos/violife.svg", "mh": 1.6},
  {"id": "809005763", "pos": "22% 50%", "mark": "assets/logos/google.svg", "pre": "Athens with", "mh": 0.85},
  {"id": "429260241", "pos": "100% 0%", "mark": "assets/logos/hyundai.png", "mh": 0.88},
